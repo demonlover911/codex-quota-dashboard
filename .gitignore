@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+.env
+.env.*
+.codex/
+auth.json
+accounts.json
+access-key
+codex-launcher
+browser-profiles/
+desktop-profiles/
+codex-profiles/
+second-account/
