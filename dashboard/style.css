@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #242c26;
+  background: #f5f3ed;
+  --ink: #242c26;
+  --muted: #58645b;
+  --green: #236242;
+  --line: #dcded5;
+  --paper: #fffefa;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; }
+main { max-width: 1000px; padding: clamp(30px, 7vw, 88px) 24px 36px; margin: auto; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 32px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.35rem, 6vw, 4rem); letter-spacing: -.065em; font-weight: 730; }
+header p { margin-top: 8px; color: var(--muted); }
+button, input { font: inherit; min-height: 44px; border-radius: 9px; }
+button { border: 1px solid var(--green); background: var(--green); color: white; padding: 8px 16px; cursor: pointer; }
+button:hover { background: #194b32; }
+button:disabled { opacity: .65; cursor: wait; }
+.secondary { color: var(--green); background: transparent; }
+.secondary:hover { background: #edf3ec; }
+.header-actions, .account-actions, .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+input { background: var(--paper); color: var(--ink); border: 1px solid #a9b3a8; padding: 8px 12px; width: 100%; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #327c53; outline-offset: 3px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panel { padding: clamp(18px, 3vw, 28px); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+.account-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.account h2, #login h2 { font-size: 1.2rem; }
+.status { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.quota { margin-top: 23px; }
+.quota + .quota { padding-top: 19px; border-top: 1px solid var(--line); }
+.quota-heading, .quota-times { display: flex; align-items: baseline; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; }
+.quota-heading h3 { font-size: .95rem; font-weight: 600; }
+.quota-heading strong { color: var(--green); font-size: 2rem; letter-spacing: -.05em; line-height: 1; }
+.quota-heading strong.low { color: #a14531; }
+progress { display: block; width: 100%; height: 7px; margin: 11px 0 9px; border: 0; border-radius: 8px; overflow: hidden; background: #e6eae3; -webkit-appearance: none; appearance: none; accent-color: var(--green); }
+progress::-webkit-progress-bar { background: #e6eae3; }
+progress::-webkit-progress-value { background: var(--green); }
+progress.low { accent-color: #a14531; }
+progress.low::-webkit-progress-value { background: #a14531; }
+.quota-times, .detail, footer { color: var(--muted); font-size: .8rem; line-height: 1.55; }
+.countdown, .quota-heading strong { font-variant-numeric: tabular-nums; }
+.detail { margin-top: 19px; }
+.detail:empty { display: none; }
+.account-actions { margin-top: 20px; }
+.account-actions + .detail { margin-top: 10px; }
+.account h2 { overflow-wrap: anywhere; }
+dialog { width: min(420px, calc(100% - 32px)); padding: 25px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+dialog::backdrop { background: #1c282366; }
+#add-form { display: grid; gap: 12px; margin-top: 18px; }
+.dialog-actions { justify-content: flex-end; }
+#add-error { color: #8d3c28; }
+#notice { margin-bottom: 16px; color: #8d3c28; }
+footer { margin-top: 20px; }
+.pairing { margin-top: 16px; }
+summary { cursor: pointer; width: fit-content; font-weight: 600; }
+.pairing p, #login p { margin: 12px 0; color: var(--muted); line-height: 1.6; }
+.pairing label, .mobile-link label { display: block; margin: 10px 0 5px; font-size: .85rem; }
+.mobile-link div, form { display: flex; gap: 8px; }
+.mobile-link button, form button { flex: none; }
+.mobile-link input, #current-key { font-family: ui-monospace, monospace; font-size: .85rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 660px) {
+  main { padding-inline: 16px; }
+  .grid { grid-template-columns: 1fr; }
+}

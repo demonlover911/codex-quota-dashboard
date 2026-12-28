@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Codex 额度</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Codex 额度</h1>
+        <p>查看各账号的剩余额度与重置时间</p>
+      </div>
+      <div class="header-actions">
+        <button id="refresh" class="secondary" type="button" hidden>刷新额度</button>
+        <button id="add-account" type="button" hidden>添加账号</button>
+      </div>
+    </header>
+    <section id="login" class="panel" hidden aria-labelledby="login-title">
+      <h2 id="login-title">输入访问码</h2>
+      <p>在 Mac 看板的「在手机上打开」中可以找到访问码。</p>
+      <form id="pair-form">
+        <label class="visually-hidden" for="pair-key">访问码</label>
+        <input id="pair-key" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴访问码">
+        <button type="submit">打开看板</button>
+      </form>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <section class="grid" id="accounts" aria-label="各账号额度" hidden></section>
+    <details class="panel pairing" id="mobile" hidden>
+      <summary>在手机上打开</summary>
+      <p>Mac 和手机连上同一 Wi-Fi，并保持 Mac 运行。将下方配对链接发到手机后打开即可。</p>
+      <div id="mobile-links"></div>
+      <label for="current-key">访问码</label>
+      <input readonly id="current-key" aria-label="访问码">
+    </details>
+    <footer id="footnote" hidden>额度以 Codex 返回的百分比显示。重置时间使用当前设备时区。</footer>
+  </main>
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <h2 id="add-title">添加账号</h2>
+    <form id="add-form">
+      <label for="account-name">账号名称</label>
+      <input id="account-name" maxlength="40" autocomplete="off" placeholder="例如 工作或个人">
+      <p id="add-error" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-add" class="secondary" type="button">取消</button>
+        <button id="save-account" type="submit">添加</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="account-template">
+    <article class="panel account">
+      <div class="account-header"><h2></h2><span class="status"></span></div>
+      <div class="windows"></div>
+      <div class="account-actions" hidden></div>
+      <p class="detail"></p>
+    </article>
+  </template>
+  <template id="window-template">
+    <div class="quota">
+      <div class="quota-heading"><h3></h3><strong></strong></div>
+      <progress max="100"></progress>
+      <div class="quota-times"><time></time><span class="countdown"></span></div>
+    </div>
+  </template>
+</body>
+</html>
